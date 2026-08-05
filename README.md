@@ -1,6 +1,6 @@
 # 🏥 Smart Hospital App
 
-An AI-powered Smart Hospital Management & Patient Portal system built with **React + FastAPI**.
+A Smart Hospital Management & Patient Portal system built with **React + FastAPI**.
 
 ---
 
@@ -31,7 +31,7 @@ The backend initializes a local SQLite database automatically on first startup.
 
 ### 👤 Patient Portal
 - **Hospital Explorer** — Interactive map (Leaflet) with crowd levels 🟢🟡🔴, beds, ICU, ambulance stats
-- **AI Queue Predictions** — Real-time wait times & confidence scores per doctor
+- **Queue Tracking** — Real-time token and queue updates for doctors and patients
 - **Half Token System** — Book from home, auto-converts to Full Token on 200m geofence entry
 - **Suggested Departure Time** — Calculates when to leave based on queue ETA & travel time
 - **QR Scan** — Scan doctor QR to join queue instantly
@@ -45,11 +45,6 @@ The backend initializes a local SQLite database automatically on first startup.
 ### 🏢 Hospital Management
 - Resource management (Beds, ICU, Ambulances)
 - Staff management & analytics
-
-### 🤖 AI Features
-- **Symptom Triage** — AI-powered urgency evaluation (Claude API)
-- **Virtual Assistant** — Medical Q&A chatbot
-- **Queue Prediction** — Dynamic wait time with confidence scoring
 
 ---
 
@@ -75,7 +70,6 @@ The backend initializes a local SQLite database automatically on first startup.
 | SQLAlchemy + SQLite | ORM + Database |
 | Pydantic | Schema validation |
 | APScheduler | Background job scheduling |
-| Anthropic (Claude) | AI features |
 | Clerk | Authentication |
 | python-jose + passlib | JWT & password hashing |
 
@@ -85,7 +79,7 @@ The backend initializes a local SQLite database automatically on first startup.
 
 ### ⚙️ Environment Configuration
 Copy the template `.env.example` files to `.env` in both folders to set up base configurations:
-* **Backend**: `hospital-backend/.env` (Defaults to SQLite; AI features require an `ANTHROPIC_API_KEY`)
+* **Backend**: `hospital-backend/.env` (Defaults to SQLite)
 * **Frontend**: `hospital-frontend/.env` (Configures the backend API endpoint URL)
 
 ### 🏥 Backend Setup
@@ -148,7 +142,7 @@ smarthospitalapp/
 | Method | Endpoint | Description |
 |--------|---------|-------------|
 | GET | `/hospitals/` | List hospitals with live stats |
-| GET | `/hospitals/{id}/details` | Departments, doctors, AI predictions |
+| GET | `/hospitals/{id}/details` | Departments, doctors, and hospital details |
 | POST | `/tokens/create` | Create Full or Half Token |
 | GET | `/tokens/{id}` | Token details with ETA |
 | GET | `/tokens/queue/{doctor_id}` | Live queue listing |
