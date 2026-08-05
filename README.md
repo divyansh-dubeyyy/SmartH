@@ -4,6 +4,29 @@ An AI-powered Smart Hospital Management & Patient Portal system built with **Rea
 
 ---
 
+## 🚀 Run Locally
+
+Start the backend and frontend from the project root:
+
+```bash
+# Backend
+cd hospital-backend
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Frontend (new terminal)
+cd hospital-frontend
+npm install
+npm run dev -- --host 0.0.0.0 --port 5173
+```
+
+Then open:
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000
+
+The backend initializes a local SQLite database automatically on first startup.
+
+---
+
 ## ✨ Features
 
 ### 👤 Patient Portal
