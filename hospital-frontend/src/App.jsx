@@ -54,8 +54,8 @@ function AxiosSetup() {
   useEffect(() => {
     const interceptor = axios.interceptors.request.use(
       (config) => {
-        const apiUrl = import.meta.env.VITE_API_URL;
-        if (apiUrl && config.url && config.url.startsWith('http://localhost:8000')) {
+        const apiUrl = import.meta.env.VITE_API_URL || '/api';
+        if (config.url && config.url.startsWith('http://localhost:8000')) {
           config.url = config.url.replace('http://localhost:8000', apiUrl);
         }
         return config;

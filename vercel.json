@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "hospital-backend": {
+      "root": "hospital-backend",
+      "framework": "fastapi"
+    },
+    "hospital-frontend": {
+      "root": "hospital-frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "hospital-backend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "hospital-frontend" }
+    }
+  ]
+}

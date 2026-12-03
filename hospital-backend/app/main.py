@@ -45,20 +45,20 @@ app.add_middleware(
 )
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
-app.include_router(tokens.router,      prefix="/tokens",    tags=["Tokens"])
-app.include_router(resources.router,   prefix="/resources", tags=["Resources"])
-app.include_router(hospitals.router,   prefix="/hospitals", tags=["Hospitals"])
-app.include_router(chatbot.router,     prefix="/chatbot",   tags=["Chatbot"])
-app.include_router(triage.router,      prefix="/triage",    tags=["Triage"])
-app.include_router(patients.router,    prefix="/patients",  tags=["Patients"])
-app.include_router(departments.router, prefix="",           tags=["Departments"])
-app.include_router(appointments.router, prefix="/appointments", tags=["Appointments"])
-app.include_router(ambulances.router,  prefix="",           tags=["Ambulances"])
-app.include_router(notifications.router, prefix="",          tags=["Notifications"])
+app.include_router(tokens.router,      prefix="/api/tokens",    tags=["Tokens"])
+app.include_router(resources.router,   prefix="/api/resources", tags=["Resources"])
+app.include_router(hospitals.router,   prefix="/api/hospitals", tags=["Hospitals"])
+app.include_router(chatbot.router,     prefix="/api/chatbot",   tags=["Chatbot"])
+app.include_router(triage.router,      prefix="/api/triage",    tags=["Triage"])
+app.include_router(patients.router,    prefix="/api/patients",  tags=["Patients"])
+app.include_router(departments.router, prefix="/api",           tags=["Departments"])
+app.include_router(appointments.router, prefix="/api/appointments", tags=["Appointments"])
+app.include_router(ambulances.router,  prefix="/api",           tags=["Ambulances"])
+app.include_router(notifications.router, prefix="/api",          tags=["Notifications"])
 
 
 # ── WebSocket ──────────────────────────────────────────────────────────────────
-@app.websocket("/ws")
+@app.websocket("/api/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await ws_manager.connect(websocket)
     try:
@@ -70,6 +70,7 @@ async def websocket_endpoint(websocket: WebSocket):
         ws_manager.disconnect(websocket)
 
 
-@app.get("/")
+@app.get("/api")
+@app.get("/api/")
 async def root():
     return {"message": "Welcome to the SmartH API"}
