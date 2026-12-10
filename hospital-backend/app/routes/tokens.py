@@ -81,15 +81,16 @@ async def create_token(token_data: schemas.TokenCreate, request: Request, db: Se
     # If it is a Half Token, schedule automatic cancellation check
     if token_data.is_half:
         timeout_minutes = int(os.getenv("HALF_TOKEN_TIMEOUT_MINUTES", "15"))
-        scheduler: BackgroundScheduler = request.app.state.scheduler
-        from ..database import SessionLocal
-        scheduler.add_job(
-            cancel_unclaimed_half_token, 
-            'date', 
-            run_date=datetime.now() + timedelta(minutes=timeout_minutes),
-            args=[new_token.id, SessionLocal]
-        )
-        print(f"Scheduled cancellation timer for Half Token {new_token.id} in {timeout_minutes} minutes.")
+        scheduler = getattr(request.app.state, "scheduler", None)
+        if scheduler is not None:
+            from ..database import SessionLocal
+            scheduler.add_job(
+                cancel_unclaimed_half_token,
+                'date',
+                run_date=datetime.now() + timedelta(minutes=timeout_minutes),
+                args=[new_token.id, SessionLocal]
+            )
+            print(f"Scheduled cancellation timer for Half Token {new_token.id} in {timeout_minutes} minutes.")
         
     doctor = db.query(models.Doctor).filter(models.Doctor.id == new_token.doctor_id).first()
     if doctor:
@@ -165,14 +166,15 @@ async def call_patient(token_id: str, request: Request, db: Session = Depends(ge
     db.commit()
     
     # Schedule auto-cancel in 5 minutes
-    scheduler: BackgroundScheduler = request.app.state.scheduler
-    from ..database import SessionLocal
-    scheduler.add_job(
-        auto_cancel_token, 
-        'date', 
-        run_date=datetime.now() + timedelta(minutes=5),
-        args=[token_id, SessionLocal]
-    )
+    scheduler = getattr(request.app.state, "scheduler", None)
+    if scheduler is not None:
+        from ..database import SessionLocal
+        scheduler.add_job(
+            auto_cancel_token,
+            'date',
+            run_date=datetime.now() + timedelta(minutes=5),
+            args=[token_id, SessionLocal]
+        )
     
     # Broadcast to all clients
     await ws_manager.broadcast({"type": "QUEUE_UPDATE", "doctor_id": token.doctor_id})

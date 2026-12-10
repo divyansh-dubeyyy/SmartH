@@ -12,21 +12,28 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from contextlib import asynccontextmanager
 
 
+# Ensure DB tables and seed data exist on cold start (even if serverless skips lifespan)
+init_db()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # ── Startup ────────────────────────────────────────────────────────────────
     # Ensure all tables exist and seed default data if the DB is empty
     init_db()
 
-    # Start APScheduler for token auto-cancel tasks
-    scheduler = BackgroundScheduler()
-    scheduler.start()
+    # Start APScheduler for token auto-cancel tasks (skip in serverless Vercel functions)
+    scheduler = None
+    if not (os.getenv("VERCEL") or os.getenv("VERCEL_ENV")):
+        scheduler = BackgroundScheduler()
+        scheduler.start()
     app.state.scheduler = scheduler
 
     yield
 
     # ── Shutdown ───────────────────────────────────────────────────────────────
-    scheduler.shutdown()
+    if scheduler is not None:
+        scheduler.shutdown()
 
 
 app = FastAPI(title="SmartH API", lifespan=lifespan)

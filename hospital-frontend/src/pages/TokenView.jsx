@@ -5,8 +5,7 @@ import {
   Sparkles, CheckCircle2, ShieldAlert, ArrowRight 
 } from 'lucide-react';
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const TokenView = () => {
   const token = useStore((state) => state.token);

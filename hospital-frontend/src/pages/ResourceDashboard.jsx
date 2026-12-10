@@ -3,8 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Database, TrendingUp, AlertTriangle, CheckCircle } from 'lucide-react';
 import axios from 'axios';
 import useStore from '../store';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const ResourceDashboard = () => {
   const storeHospitalId = useStore((state) => state.hospitalId);

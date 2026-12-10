@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Printer, QrCode, Building2, Stethoscope, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const DemoQRCodes = () => {
   const [hospitals, setHospitals] = useState([]);
@@ -157,10 +156,18 @@ const DemoQRCodes = () => {
 
 // ── Individual QR Card ────────────────────────────────────────────────────────
 const QRCard = ({ doctor, hospitalName, apiUrl }) => {
+  const endpointSrc = `${apiUrl}/tokens/qr/${encodeURIComponent(doctor.id)}`;
+  const initialSrc = doctor.qr_code_url || endpointSrc;
+  const [imgSrc, setImgSrc] = useState(initialSrc);
   const [imgError, setImgError] = useState(false);
 
-  // Use the backend QR image endpoint (returns PNG)
-  const qrSrc = `${apiUrl}/tokens/qr/${encodeURIComponent(doctor.id)}`;
+  const handleImgError = () => {
+    if (imgSrc !== endpointSrc) {
+      setImgSrc(endpointSrc);
+    } else {
+      setImgError(true);
+    }
+  };
 
   return (
     <div className="qr-card bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col items-center gap-2">
@@ -168,10 +175,10 @@ const QRCard = ({ doctor, hospitalName, apiUrl }) => {
       <div className="w-full aspect-square rounded-xl overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
         {!imgError ? (
           <img
-            src={qrSrc}
+            src={imgSrc}
             alt={`QR for ${doctor.name}`}
             className="w-full h-full object-contain"
-            onError={() => setImgError(true)}
+            onError={handleImgError}
           />
         ) : (
           <div className="flex flex-col items-center gap-1 text-slate-400">

@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Search, Bed, Activity, ArrowRight, Navigation, Clock, ShieldAlert, Star, Phone, ExternalLink } from 'lucide-react';
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const HospitalDiscovery = () => {
   const navigate = useNavigate();

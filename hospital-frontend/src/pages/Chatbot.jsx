@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { Send, User, Bot, Loader2 } from 'lucide-react';
+import { API_URL } from '../config';
 
 const Chatbot = () => {
   const [messages, setMessages] = useState([
@@ -24,7 +25,7 @@ const Chatbot = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:8000/chatbot/chat', {
+      const response = await axios.post(`${API_URL}/chatbot/chat`, {
         messages: [...messages, userMsg],
         hospital_name: "SmartH"
       });

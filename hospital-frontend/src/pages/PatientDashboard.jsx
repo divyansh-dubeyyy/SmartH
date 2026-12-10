@@ -3,8 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import useStore from '../store';
 import { Activity, MapPin, Stethoscope, MessageSquare, Scan, Clock, ArrowRight, BellRing, Building2 } from 'lucide-react';
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const PatientDashboard = () => {
   const navigate = useNavigate();

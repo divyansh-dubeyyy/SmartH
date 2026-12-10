@@ -27,6 +27,7 @@ def _build_appointment_response(appt, db: Session) -> schemas.AppointmentRespons
         hospital_name=hospital.name if hospital else "Unknown Hospital"
     )
 
+@router.post("", response_model=schemas.AppointmentResponse, include_in_schema=False)
 @router.post("/", response_model=schemas.AppointmentResponse)
 def create_appointment(appt: schemas.AppointmentCreate, db: Session = Depends(get_db)):
     # Verify patient, doctor, hospital
@@ -48,6 +49,7 @@ def create_appointment(appt: schemas.AppointmentCreate, db: Session = Depends(ge
     db.refresh(db_appt)
     return _build_appointment_response(db_appt, db)
 
+@router.get("", response_model=List[schemas.AppointmentResponse], include_in_schema=False)
 @router.get("/", response_model=List[schemas.AppointmentResponse])
 def get_appointments(
     hospital_id: Optional[str] = None,

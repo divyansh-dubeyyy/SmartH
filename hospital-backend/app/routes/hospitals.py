@@ -88,6 +88,7 @@ def _build_hospital_summary(h, db: Session, lat: Optional[float], lng: Optional[
 
 # ── Hospital CRUD ──────────────────────────────────────────────────────────────
 
+@router.post("", response_model=schemas.Hospital, include_in_schema=False)
 @router.post("/", response_model=schemas.Hospital)
 def create_hospital(hospital: schemas.HospitalCreate, db: Session = Depends(get_db)):
     db_hospital = models.Hospital(**hospital.model_dump())
@@ -97,6 +98,7 @@ def create_hospital(hospital: schemas.HospitalCreate, db: Session = Depends(get_
     return _build_hospital_summary(db_hospital, db, None, None)
 
 
+@router.get("", response_model=List[schemas.Hospital], include_in_schema=False)
 @router.get("/", response_model=List[schemas.Hospital])
 def get_hospitals(lat: Optional[float] = None, lng: Optional[float] = None, db: Session = Depends(get_db)):
     """Public endpoint — patients browse hospitals."""
@@ -112,7 +114,7 @@ def get_qr_data(db: Session = Depends(get_db)):
     Returns all hospitals with their doctors and QR metadata.
     Used by the Demo QR Codes page to render a printable grid.
     """
-    API_BASE = "/tokens/qr"
+    API_BASE = "/api/tokens/qr"
     hospitals = db.query(models.Hospital).order_by(models.Hospital.name).all()
     result = []
     for h in hospitals:

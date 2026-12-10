@@ -9,8 +9,7 @@ import { Camera } from '@capacitor/camera';
 import jsQR from 'jsqr';
 import useStore from '../store';
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 // ─── Scanner States ───────────────────────────────────────────────────────────
 const STATE = {

@@ -7,8 +7,7 @@ import {
   Plus, Minus, Edit3, Trash2, Check, X, Stethoscope 
 } from 'lucide-react';
 import useStore from '../store';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const ManagementDashboard = () => {
   const storeHospitalId = useStore((state) => state.hospitalId);

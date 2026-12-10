@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { Activity, ShieldAlert, Clock, Stethoscope, Send } from 'lucide-react';
+import { API_URL } from '../config';
 
 const Triage = () => {
   const [symptoms, setSymptoms] = useState('');
@@ -11,7 +12,7 @@ const Triage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/triage/symptoms', { symptoms });
+      const response = await axios.post(`${API_URL}/triage/symptoms`, { symptoms });
       setResult(response.data);
     } catch (error) {
       console.error('Error in triage:', error);

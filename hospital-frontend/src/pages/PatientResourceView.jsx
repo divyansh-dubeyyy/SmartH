@@ -6,8 +6,7 @@ import {
   Activity, MapPin, Phone, Bed, Star, Users, Clock, 
   Sparkles, CheckCircle2, User, Smartphone, ShieldAlert, ArrowLeft 
 } from 'lucide-react';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const PatientResourceView = () => {
   const { id } = useParams();

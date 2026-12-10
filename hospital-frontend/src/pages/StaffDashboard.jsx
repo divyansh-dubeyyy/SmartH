@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { User, Phone, MapPin, CheckCircle, XCircle, Play, SkipForward, Clock } from 'lucide-react';
 import useStore from '../store';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { API_URL } from '../config';
 
 const StaffDashboard = () => {
   const storeDoctorId = useStore((state) => state.doctorId);

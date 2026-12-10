@@ -6,6 +6,7 @@ from typing import List, Optional
 
 router = APIRouter()
 
+@router.post("", response_model=schemas.PatientResponse, include_in_schema=False)
 @router.post("/", response_model=schemas.PatientResponse)
 def create_patient(patient: schemas.PatientCreate, db: Session = Depends(get_db)):
     # Check if health_id already exists
@@ -20,6 +21,7 @@ def create_patient(patient: schemas.PatientCreate, db: Session = Depends(get_db)
     db.refresh(db_patient)
     return db_patient
 
+@router.get("", response_model=List[schemas.PatientResponse], include_in_schema=False)
 @router.get("/", response_model=List[schemas.PatientResponse])
 def get_patients(q: Optional[str] = None, db: Session = Depends(get_db)):
     query = db.query(models.Patient)

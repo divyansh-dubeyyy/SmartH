@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from './config';
 import Scan from './pages/Scan';
 import TokenView from './pages/TokenView';
 import QueueView from './pages/QueueView';
@@ -54,9 +55,8 @@ function AxiosSetup() {
   useEffect(() => {
     const interceptor = axios.interceptors.request.use(
       (config) => {
-        const apiUrl = import.meta.env.VITE_API_URL || '/api';
         if (config.url && config.url.startsWith('http://localhost:8000')) {
-          config.url = config.url.replace('http://localhost:8000', apiUrl);
+          config.url = config.url.replace('http://localhost:8000', API_URL);
         }
         return config;
       },
@@ -73,13 +73,25 @@ function AxiosSetup() {
 
 // ── App ────────────────────────────────────────────────────────────────────────
 function App() {
-  // WebSocket for real-time updates
+  // WebSocket for real-time updates (local dev / persistent backend only)
   useEffect(() => {
+    const isLocalHost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!isLocalHost && import.meta.env.VITE_ENABLE_WS !== 'true') {
+      return undefined;
+    }
+
     let socket;
+    let reconnectTimer;
+    let unmounted = false;
 
     const connectWS = () => {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-      const wsUrl = apiUrl.replace(/^http/, 'ws') + '/ws';
+      if (unmounted) return;
+      const baseWs = API_URL.startsWith('http')
+        ? API_URL.replace(/^http/, 'ws')
+        : `${window.location.origin.replace(/^http/, 'ws')}${API_URL}`;
+      const wsUrl = `${baseWs.replace(/\/$/, '')}/ws`;
       console.log('Connecting to WebSocket:', wsUrl);
       socket = new WebSocket(wsUrl);
 
@@ -93,8 +105,9 @@ function App() {
       };
 
       socket.onclose = () => {
-        console.log('WebSocket closed. Reconnecting in 3s...');
-        setTimeout(connectWS, 3000);
+        if (!unmounted) {
+          reconnectTimer = setTimeout(connectWS, 3000);
+        }
       };
 
       socket.onerror = () => {
@@ -104,6 +117,8 @@ function App() {
 
     connectWS();
     return () => {
+      unmounted = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       if (socket) socket.close();
     };
   }, []);
